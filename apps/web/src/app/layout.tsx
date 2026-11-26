@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import { Manrope, Inter, Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
 import { getLiveTools } from '@600tools/tool-registry';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { CommandPalette } from '@/components/CommandPalette';
 import { AppSidebar } from '@/components/AppSidebar';
 import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import './globals.css';
+
+const CommandPalette = dynamic(() =>
+  import('@/components/CommandPalette').then((m) => m.CommandPalette)
+);
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-heading', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
@@ -16,8 +20,14 @@ const cormorant = Cormorant_Garamond({
   style: ['normal', 'italic'],
   variable: '--font-editorial',
   display: 'swap',
+  preload: false,
 });
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+  preload: false,
+});
 
 const canonicalOrigin = process.env.NEXT_PUBLIC_CANONICAL_ORIGIN ?? 'https://tools.anantgrow.com';
 

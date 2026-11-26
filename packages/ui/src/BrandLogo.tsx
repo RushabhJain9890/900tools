@@ -10,8 +10,11 @@ export function BrandLogo({ className = '' }: BrandLogoProps) {
   return (
     <span className={`inline-flex items-center select-none ${className}`}>
       <img
-        src="/logo.png"
+        src="/logo.webp"
         alt="Anantgrow's Tools"
+        width={130}
+        height={41}
+        decoding="async"
         className="h-[37px] sm:h-[41px] w-auto object-contain"
       />
     </span>

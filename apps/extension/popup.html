@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anantgrow's Tools</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand" style="display:flex;align-items:center;gap:8px;">
+      <img src="logo.png" alt="Anantgrow's Tools" style="height:32px;width:auto;object-fit:contain;" />
+      <a href="https://www.anantgrow.com/" target="_blank" style="font-size:11px;font-weight:600;color:var(--gold);text-decoration:none;border-left:1px solid var(--border);padding-left:8px;" title="Visit AnantGrow">
+        AnantGrow ↗
+      </a>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="shortcutsBtn" type="button" class="btn-ghost" title="Keyboard Shortcuts">⌨</button>
+      <a id="openWebBtn" href="https://tools.anantgrow.com" target="_blank" class="web-link" title="Open Anantgrow's Tools">
+        Open Web ↗
+      </a>
+    </div>
+  </header>
+
+  <div id="shortcutsPanel" class="workbench hidden" style="border-bottom:1px solid var(--border);flex:0;">
+    <div class="wb-header">
+      <span class="wb-title" style="text-align:left;">Keyboard Shortcuts</span>
+      <button id="closeShortcutsBtn" type="button" class="btn-ghost">✕</button>
+    </div>
+    <div style="font-size:11px;line-height:1.7;color:var(--muted);">
+      <div><strong style="color:var(--gold);">Ctrl + Shift + Y</strong> — Open Extension</div>
+      <div><strong style="color:var(--gold);">/</strong> — Focus Search</div>
+      <div><strong style="color:var(--gold);">Ctrl + Enter</strong> — Run Active Tool</div>
+      <div><strong style="color:var(--gold);">Ctrl + Shift + C</strong> — Copy Output</div>
+      <div><strong style="color:var(--gold);">Esc</strong> — Back to Tool List</div>
+      <div style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px;">
+        <div><strong style="color:var(--gold);">Alt + J</strong> — JSON Formatter</div>
+        <div><strong style="color:var(--gold);">Alt + P</strong> — Password Generator</div>
+        <div><strong style="color:var(--gold);">Alt + B</strong> — Base64 Encode</div>
+        <div><strong style="color:var(--gold);">Alt + C</strong> — Color Converter</div>
+        <div><strong style="color:var(--gold);">Alt + A</strong> — Fake Address</div>
+        <div><strong style="color:var(--gold);">Alt + N</strong> — Fake Name</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input id="searchInput" type="search" placeholder="Search instant tools (JSON, Base64, Hash, Color...)" autofocus />
+  </div>
+
+  <div id="toolList" class="tool-list"></div>
+
+  <main id="workbench" class="workbench hidden">
+    <div class="wb-header">
+      <button id="backBtn" type="button" class="btn-ghost">← All</button>
+      <span id="wbTitle" class="wb-title"></span>
+      <button id="favBtn" type="button" class="btn-star" title="Toggle Favorite">★</button>
+    </div>
+
+    <div id="colorPickerRow" class="color-row hidden">
+      <input id="nativeColor" type="color" value="#D9B76E" />
+      <span class="hint">Pick color or type HEX below</span>
+    </div>
+
+    <textarea id="wbInput" rows="4" placeholder="900Tools by AnantGrow.com"></textarea>
+
+    <div class="wb-actions">
+      <button id="runBtn" type="button" class="btn-gold">Run</button>
+      <button id="copyBtn" type="button" class="btn-ghost">Copy Output</button>
+      <button id="clearBtn" type="button" class="btn-ghost">Clear</button>
+    </div>
+
+    <pre id="wbOutput" class="wb-output"></pre>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

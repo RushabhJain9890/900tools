@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default Dark Mode — Royal Obsidian & Gold */
+  --bg-canvas: #101116;
+  --bg-surface: #181a22;
+  --bg-elevated: #30313b;
+  --text-primary: #f6f0e5;
+  --text-secondary: #b8b2a6;
+  --accent-gold: #d9b76e;
+  --accent-gold-hover: #e6ca8a;
+  --accent-gold-ink: #101116;
+  --border-subtle: rgba(246, 240, 229, 0.11);
+}
+
+html.light {
+  --bg-canvas: #f6f0e5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ece5d8;
+  --text-primary: #101116;
+  --text-secondary: #4a4b57;
+  --accent-gold: #9a7424;
+  --accent-gold-hover: #7f5e1a;
+  --accent-gold-ink: #ffffff;
+  --border-subtle: rgba(16, 17, 22, 0.12);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hairline-border {
+  border-color: var(--border-subtle);
+}
+
+/* Theme-Based Custom Scrollbar (Dark Obsidian & Gold / Light Ivory & Gold) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 183, 110, 0.45) var(--bg-canvas);
+}
+
+html.light * {
+  scrollbar-color: rgba(154, 116, 36, 0.45) var(--bg-canvas);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent-gold) 40%, var(--bg-elevated));
+  border-radius: 9999px;
+  border: 1.5px solid var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-canvas);
+}

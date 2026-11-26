@@ -1,0 +1,23 @@
+{
+  "name": "600tools-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "600Tools — Infinite Tools. Infinite Possibilities. Powered by AnantGrow.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "de": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=packages/tool-core && npm run build --workspace=packages/tool-registry && npm run build --workspace=packages/ui && npm run build --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspace=apps/web",
+    "test": "npm run test --workspace=packages/tool-core && npm run test --workspace=packages/tool-registry",
+    "test:e2e": "npm run test:e2e --workspace=apps/web",
+    "tool-health": "node scripts/tool-health.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

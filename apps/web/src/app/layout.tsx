@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description:
     '900 Tools by AnantGrow (anantgrow.com) — Fast, privacy-first online utilities hosted on tools.anantgrow.com.',
   icons: {
-    icon: '/logo.png',
+    icon: '/favicon.svg',
   },
   alternates: {
     canonical: '/',

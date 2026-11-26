@@ -246,7 +246,7 @@ export function ColorStudioWorkbench({ tool }: { tool: ToolDefinition }) {
         // User canceled or denied eyedropper
       }
     } else {
-      alert('Native EyeDropper is supported in Chromium-based browsers (Chrome, Edge, Opera, Antigravity IDE). For other browsers, upload an image below to sample pixels directly!');
+      alert('Native EyeDropper is supported in Chromium-based browsers (Chrome, Edge, Opera). For other browsers, upload an image below to sample pixels directly!');
     }
   };
 

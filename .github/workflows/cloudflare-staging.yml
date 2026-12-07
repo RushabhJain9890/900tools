@@ -2,9 +2,12 @@ name: Cloudflare Staging (900tools)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/cloudflare-staging
 
 jobs:
-  build-and-deploy:
+  build-and-test:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -41,10 +44,26 @@ jobs:
         working-directory: apps/web
         run: |
           ls -la .open-next/assets
-          test -f .open-next/server-functions/default/.next/server/app/index.html || test -f .open-next/assets/index.html || echo "index.html check"
-          find .open-next -maxdepth 4 -name "audio-to-text*"
+          find .open-next -maxdepth 4 -name "index.html" -o -name "audio-to-text*"
 
-      - name: Deploy to 900tools-staging
+      - name: Smoke-test routes in local Workers runtime
+        working-directory: apps/web
+        run: |
+          npx wrangler dev --port 8787 > /tmp/wrangler.log 2>&1 &
+          WPID=$!
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://127.0.0.1:8787/; then break; fi
+            sleep 1
+          done
+          for p in "/" "/tools" "/tool/audio-to-text"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8787$p")
+            echo "Local Workers $p -> HTTP $code"
+            test "$code" = "200"
+          done
+          kill $WPID || true
+
+      - name: Deploy to 900tools-staging (when token configured)
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
         working-directory: apps/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

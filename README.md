@@ -2,11 +2,15 @@
 
 **Infinite Tools. Infinite Possibilities.**
 
-[Live platform](https://tools.anantgrow.com/) · [Our mission](MISSION.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Live platform](https://tools.anantgrow.com/) · [Microsoft Edge extension](https://microsoftedge.microsoft.com/addons/detail/anantgrows-tools-%E2%80%94-insta/fgmacjlljepcailpkkneaebaikchcihg) · [Our mission](MISSION.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 900 Tools is a free, ad-free, privacy-first digital utility platform for developers, students, creators, educators and small businesses. Our mission is to make everyday digital work accessible without unnecessary subscriptions, advertising or exposure of sensitive information.
 
 The public website advertises 915 active utilities, including developer tools, PDF and image utilities, text processing, security, calculators, business and web tools. This is a website-reported catalog count, not an independently verified test result.
+
+## Browser extension
+
+Access AnantGrow's Tools through the [Microsoft Edge Add-ons listing](https://microsoftedge.microsoft.com/addons/detail/anantgrows-tools-%E2%80%94-insta/fgmacjlljepcailpkkneaebaikchcihg).
 
 ## Principles
 
